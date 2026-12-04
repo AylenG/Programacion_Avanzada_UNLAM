@@ -162,30 +162,29 @@ public class MTSPuertoGaviota {
 	}
 
 	static int resolver() {
-		
-		List<Integer> visitados = new ArrayList<Integer>();
+
+		boolean[] visitado = new boolean[cantIslas + 1];
 		PriorityQueue<Arista> cola = new PriorityQueue<>(
-	            (p1, p2) -> Integer.compare(p1.peso, p2.peso));
-		
-		List<Arista> mst = new ArrayList<Arista>();
-		
+				(p1, p2) -> Integer.compare(p1.peso, p2.peso));
+
+		int cantVisitadas = 1;
 		int pesoTotal = 0;
-		
-		visitados.add(1);
-		for(Arista arista: grafo.get(1)) {
+
+		visitado[1] = true;
+		for (Arista arista : grafo.get(1)) {
 			cola.add(arista);
 		}
-		
-		while(visitados.size() < grafo.size() && !cola.isEmpty()) {
+
+		while (cantVisitadas < cantIslas && !cola.isEmpty()) {
 			Arista minimo = cola.poll();
-			
-			if(!visitados.contains(minimo.hasta())) {
-				visitados.add(minimo.hasta);
-				mst.add(minimo);
+
+			if (!visitado[minimo.hasta]) {
+				visitado[minimo.hasta] = true;
+				cantVisitadas++;
 				pesoTotal += minimo.peso;
-				
-				for(Arista arista: grafo.get(minimo.hasta)) {
-					if (!visitados.contains(arista.hasta)) {
+
+				for (Arista arista : grafo.get(minimo.hasta)) {
+					if (!visitado[arista.hasta]) {
 						cola.add(arista);
 					}
 				}

@@ -71,7 +71,7 @@ public class Neo {
 		}
 	}
 	
-	public int[] buscarAgenteSmith(int origenFil, int origenCol, int n, int[][] matrizDatos, int codigoSmith) {
+	private int[] buscarAgenteSmith(int origenFil, int origenCol, int n, int[][] matrizDatos, int codigoSmith) {
 		
 		if(n == 1) {
 			if(matrizDatos[origenFil][origenCol] == codigoSmith) {

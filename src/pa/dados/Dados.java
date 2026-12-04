@@ -20,8 +20,9 @@ public class Dados {
 	 */
 	public static int calcularCombinaciones(int cantidadDados, int sumaObjetivo) {
 		if (sumaObjetivo <= 0 || cantidadDados <= 0 
-				|| sumaObjetivo > cantidadDados * 6)
+				|| sumaObjetivo > cantidadDados * 6) {
 			return 0;
+		}
 
 		int[][] m = new int[cantidadDados + 1][sumaObjetivo + 1];
 		m[0][0] = 1;

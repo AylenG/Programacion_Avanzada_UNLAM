@@ -171,52 +171,38 @@ public class PrincipeDijkstra {
 		return false;
 	}
 	
+	// Dijkstra con multiples origenes: todos los dragones arrancan con distancia 0
 	static int[] distanciaDragonesDijkstra() {
-	    int[] Td = new int[cantClaros + 1];
-	    Arrays.fill(Td, Integer.MAX_VALUE); 
-	    
-	    int[] temp_D;
-	    boolean[] visitado;
-	    ColaPrioridad cola;
-	    int dragonActual, minimo, vecino, peso;
-	    
-	    for(int i = 0; i < cantDragones; i++) {
-	        dragonActual = dragones[i];
-	        temp_D = new int[cantClaros + 1];
-	        visitado = new boolean[cantClaros + 1];
-	        cola = new ColaPrioridad();
-	        
-	        Arrays.fill(temp_D, Integer.MAX_VALUE);
-	        
-	        temp_D[dragonActual] = 0;
-	        cola.agregar(dragonActual, 0);
-	        
-	        while(!cola.estaVacia()) {
-	            minimo = cola.extraerMinimo();
-	            
-	            if(!visitado[minimo]) {
-	                visitado[minimo] = true;
-	                
-	                for(Arista arista : grafo.get(minimo)) {
-	                    vecino = arista.destino();
-	                    peso = arista.largo();
-	                    
-	                    if(!visitado[vecino] && temp_D[minimo] + peso < temp_D[vecino]) {
-	                        temp_D[vecino] = temp_D[minimo] + peso;
-	                        cola.agregar(vecino, temp_D[vecino]);
-	                    }
-	                }
-	            }
-	        }
-	        
-	        for(int j = 1; j <= cantClaros; j++) {
-	            if(temp_D[j] < Td[j]) {
-	                Td[j] = temp_D[j];
-	            }
-	        }
-	    }
+		int[] Td = new int[cantClaros + 1];
+		Arrays.fill(Td, Integer.MAX_VALUE);
 
-	    return Td;
+		boolean[] visitado = new boolean[cantClaros + 1];
+		ColaPrioridad cola = new ColaPrioridad();
+
+		for (int dragon : dragones) {
+			Td[dragon] = 0;
+			cola.agregar(dragon, 0);
+		}
+
+		while (!cola.estaVacia()) {
+			int minimo = cola.extraerMinimo();
+
+			if (!visitado[minimo]) {
+				visitado[minimo] = true;
+
+				for (Arista arista : grafo.get(minimo)) {
+					int vecino = arista.destino();
+					int nuevoTiempo = Td[minimo] + arista.largo();
+
+					if (!visitado[vecino] && nuevoTiempo < Td[vecino]) {
+						Td[vecino] = nuevoTiempo;
+						cola.agregar(vecino, nuevoTiempo);
+					}
+				}
+			}
+		}
+
+		return Td;
 	}
 	
 	static String existeCamino(int[] tiempoDragones) {
